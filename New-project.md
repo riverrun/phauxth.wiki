@@ -19,7 +19,7 @@ For a basic setup, run the following command:
 
     mix phauxth.new
 
-If you want to add email confirmation and password resetting, add the `--confirm` option:
+If you want to add email / phone confirmation and password resetting, add the `--confirm` option:
 
     mix phauxth.new --confirm
 
@@ -65,7 +65,8 @@ The user-identifier, which is used to identify (and index) the user in the datab
 
 If you ran the `mix phauxth.new` command with the `--confirm` option,
 you will need to create a module, using an email / phone library of your choice,
-which sends the emails / messages to the user.
+which sends the emails / messages to the user. See the
+[user confirmation](https://github.com/riverrun/phauxth/wiki/User-confirmation) page for more details.
 
 To see which routes are available, you can run `mix phx.routes`,
 and to start the server, run `mix phx.server`. For tests, run
