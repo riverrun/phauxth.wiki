@@ -6,9 +6,16 @@ Phauxth offers two types of functions: Plugs, which are called with
 `plug`, and `verify/2` functions, which are called inside the function
 bodies.
 
-One example of a Plug is Phauxth.Authenticate, which checks to see if
-there is a valid cookie or token for the user and sets the current_user
-value accordingly.
+
+
+## Plugs
+
+Plugs take a `conn` and `opts` as arguments and return a `conn`.
+
+### Authenticate
+
+Phauxth.Authenticate checks to see if there is a valid cookie or token for the
+user and sets the current_user value accordingly.
 
 This is usually added to the pipeline you want to authenticate in
 the `router.ex` file, as in the following example.
@@ -17,42 +24,38 @@ the `router.ex` file, as in the following example.
       plug Phauxth.Authenticate
     end
 
-An example of the `verify/2` function is the Phauxth.Login.verify, which
-verifies the user's password and then returns {:ok, user} if the login
-is successful or {:error, message} if there is an error.
+### Remember
+
+This Plug provides a check for a `remember_me` cookie.
+
+    pipeline :browser do
+      plug Phauxth.Authenticate
+      plug Phauxth.Remember
+    end
+
+This needs to be called after `plug Phauxth.Authenticate`
+
+## Phauxth verify/2
+
+Each `verify/2` function takes a map (usually Phoenix params) and `opts`
+and returns {:ok, user} or {:error, message}.
+
+### Login and One-time passwords
 
 In the example below, Phauxth.Login.verify is called within the `create`
 function in the session controller.
 
     def create(conn, %{"session" => params}) do
-      case Phauxth.Login.verify(params, opts) do
+      case Phauxth.Login.verify(params) do
         {:ok, user} -> handle_successful_login
         {:error, message} -> handle_error
       end
     end
 
-## Plugs
-
-### Authenticate
-
-    plug Phauxth.Authenticate
-
-### Remember
-
-    plug Phauxth.Remember
-
-This needs to be called after `plug Phauxth.Authenticate`
-
-## verify/2
-
-### Login and One-time passwords
-
-Phauxth.Login.verify is used to login a user.
-
 Phauxth.Otp.verify is used for logging in with one-time passwords,
 which are often used with two-factor authentication.
 
-## User confirmation
+### User confirmation
 
 Phauxth.Confirm.verify is used for user confirmation, using email
 or phone.
