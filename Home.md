@@ -6,8 +6,6 @@ Phauxth offers two types of functions: Plugs, which are called with
 `plug`, and `verify/2` functions, which are called inside the function
 bodies.
 
-
-
 ## Plugs
 
 Plugs take a `conn` and `opts` as arguments and return a `conn`.
@@ -38,7 +36,7 @@ This needs to be called after `plug Phauxth.Authenticate`
 ## Phauxth verify/2
 
 Each `verify/2` function takes a map (usually Phoenix params) and `opts`
-and returns {:ok, user} or {:error, message}.
+(an empty list by default) and returns {:ok, user} or {:error, message}.
 
 ### Login and One-time passwords
 
