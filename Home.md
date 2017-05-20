@@ -24,41 +24,40 @@ is successful or {:error, message} if there is an error.
 In the example below, Phauxth.Login.verify is called within the `create`
 function in the session controller.
 
-    def create(conn, params) do
+    def create(conn, %{"session" => params}) do
       case Phauxth.Login.verify(params, opts) do
         {:ok, user} -> handle_successful_login
         {:error, message} -> handle_error
       end
     end
 
-## Authentication
+## Plugs
+
+### Authenticate
 
     plug Phauxth.Authenticate
 
-### Remember me
+### Remember
 
     plug Phauxth.Remember
 
 This needs to be called after `plug Phauxth.Authenticate`
 
-## Login and One-time passwords
+## verify/2
 
-To login, add the following verify/2 function to the `login` function:
+### Login and One-time passwords
 
-    case Phauxth.Login.verify(params, opts) do
-      {:ok, user} -> handle_successful_login
-      {:error, message} -> handle_error
-    end
+Phauxth.Login.verify is used to login a user.
 
-For logging in with one-time passwords, which are often used with
-two-factor authentication, use Phauxth.Otp.verify/2. This function
-is called the same way as the Phauxth.Login.verify/2 function above.
+Phauxth.Otp.verify is used for logging in with one-time passwords,
+which are often used with two-factor authentication.
 
 ## User confirmation
 
-    Phauxth.Confirm.verify(params, opts)
+Phauxth.Confirm.verify is used for user confirmation, using email
+or phone.
 
-    Phauxth.Confirm.PassReset.verify(params, opts)
+Phauxth.Confirm.PassReset.verify is used for password resetting.
 
 ## Starting a new project
 
