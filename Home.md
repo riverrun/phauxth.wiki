@@ -1,6 +1,6 @@
-Welcome to the Phauxth wiki!
+A collection of functions to be used to authenticate Phoenix web apps.
 
-Phauxth is an authentication library for Phoenix applications.
+Phauxth is designed to be secure, extensible and well-documented.
 
 Phauxth offers two types of functions: Plugs, which are called with
 `plug`, and `verify/2` functions, which are called inside the function
@@ -8,7 +8,7 @@ bodies.
 
 ## Plugs
 
-Plugs take a `conn` and `opts` as arguments and return a `conn`.
+Plugs take a conn (connection) struct and opts as arguments and return a conn struct.
 
 ### Authenticate
 
@@ -93,7 +93,10 @@ is set to 20 minutes (the default is 60 minutes).
       end
     end
 
-## Starting a new project
+## Phauxth with a new Phoenix project
 
-To get started, go to the
-[New project](https://github.com/riverrun/phauxth/wiki/New-project) page.
+Go to the [New project](https://github.com/riverrun/phauxth/wiki/New-project) page.
+
+## Customizing Phauxth
+
+See the documentation for Phauxth.Authenticate.Base, Phauxth.Login.Base and Phauxth.Confirm.Base for more information on extending these modules.
