@@ -3,7 +3,7 @@ A collection of functions to be used to authenticate Phoenix web apps.
 Phauxth is designed to be secure, extensible and well-documented.
 
 Phauxth offers two types of functions: Plugs, which are called with
-`plug`, and `verify/2` functions, which are called inside the function
+`plug`, and `verify/3` functions, which are called inside the function
 bodies.
 
 ## Plugs
@@ -33,9 +33,9 @@ This Plug provides a check for a `remember_me` cookie.
 
 This needs to be called after `plug Phauxth.Authenticate`
 
-## Phauxth verify/2
+## Phauxth verify/3
 
-Each `verify/2` function takes a map (usually Phoenix params) and `opts`
+Each `verify/3` function takes a map (usually Phoenix params) and `opts`
 (an empty list by default) and returns {:ok, user} or {:error, message}.
 
 ### Login and One-time passwords
@@ -44,14 +44,11 @@ In the example below, Phauxth.Login.verify is called within the `create`
 function in the session controller.
 
     def create(conn, %{"session" => params}) do
-      case Phauxth.Login.verify(params) do
+      case Phauxth.Login.verify(params, MyApp.Accounts) do
         {:ok, user} -> handle_successful_login
         {:error, message} -> handle_error
       end
     end
-
-Phauxth.Otp.verify is used for logging in with one-time passwords,
-which are often used with two-factor authentication.
 
 ### User confirmation
 
@@ -62,7 +59,7 @@ In the following example, the verify function is called within the
 new function in the confirm controller.
 
     def new(conn, params) do
-      case Phauxth.Confirm.verify(params) do
+      case Phauxth.Confirm.verify(params, MyApp.Accounts) do
         {:ok, user} ->
           Accounts.confirm_user(user)
           message = "Your account has been confirmed"
@@ -80,7 +77,7 @@ update function in the password reset controller, and the key validity
 is set to 20 minutes (the default is 60 minutes).
 
     def update(conn, %{"password_reset" => params}) do
-      case Phauxth.Confirm.PassReset.verify(params, key_validity: 20) do
+      case Phauxth.Confirm.PassReset.verify(params, MyApp.Accounts, key_validity: 20) do
         {:ok, user} ->
           Accounts.update_user(user, params)
           Message.reset_success(user.email)
