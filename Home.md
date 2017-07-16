@@ -8,7 +8,7 @@ bodies.
 
 ## Plugs
 
-Plugs take a conn (connection) struct and opts as arguments and return a conn struct.
+Plugs take a conn (connection) struct, a context module (MyApp.Accounts by default) and opts as arguments and return a conn struct.
 
 ### Authenticate
 
@@ -35,10 +35,10 @@ This needs to be called after `plug Phauxth.Authenticate`
 
 ## Phauxth verify/3
 
-Each `verify/3` function takes a map (usually Phoenix params) and `opts`
-(an empty list by default) and returns {:ok, user} or {:error, message}.
+Each `verify/3` function takes a map (usually Phoenix params), a context module 
+(usually MyApp.Accounts) and `opts` (an empty list by default) and returns {:ok, user} or {:error, message}.
 
-### Login and One-time passwords
+### Login
 
 In the example below, Phauxth.Login.verify is called within the `create`
 function in the session controller.
