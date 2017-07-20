@@ -13,7 +13,10 @@ Plugs take a conn (connection) struct, a context module (MyApp.Accounts by defau
 ### Authenticate
 
 Phauxth.Authenticate checks to see if there is a valid cookie or token for the
-user and sets the current_user value accordingly.
+user and sets the `current_user` value accordingly.
+
+**Note** that Phauxth.Authenticate does not perform any authorization. For information
+about how to use the `current_user` value to authorize users, see [this page](https://github.com/riverrun/phauxth/wiki/Authorization).
 
 This is usually added to the pipeline you want to authenticate in
 the `router.ex` file, as in the following example.
@@ -50,10 +53,12 @@ function in the session controller.
       end
     end
 
+**Note** that this function does not add the user to the session, or send a token to the user.
+You need to do that yourself in the `handle_successful_login` function.
+
 ### User confirmation
 
-Phauxth.Confirm.verify is used for user confirmation, using email
-or phone.
+Phauxth.Confirm.verify is used for user confirmation, using email, phone or any other method.
 
 In the following example, the verify function is called within the
 new function in the confirm controller.
@@ -69,6 +74,9 @@ new function in the confirm controller.
           handle_error(conn, message, session_path(conn, :new))
       end
     end
+
+**Note** that this function does not confirm the user in the database.
+You need to do that yourself in the `confirm_user` function.
 
 Phauxth.Confirm.PassReset.verify is used for password resetting.
 
@@ -89,6 +97,9 @@ is set to 20 minutes (the default is 60 minutes).
           |> render("edit.html", email: params["email"], key: params["key"])
       end
     end
+
+**Note** that this function does not actually reset the password in the database.
+You need to do that yourself in the `update_user` function.
 
 ## Phauxth with a new Phoenix project
 
