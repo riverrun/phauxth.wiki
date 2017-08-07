@@ -1,4 +1,4 @@
-### Create new phoenix project
+## Create new phoenix project
 
 Run the following commands (replace alibaba with the name of your project):
 
@@ -9,7 +9,7 @@ To create an api, change the `mix phx.new` command to:
 
     mix phx.new alibaba --no-html --no-brunch
 
-### Run the Phauxth installer
+## Run the Phauxth installer
 
 N.B. if you are not using Erlang 20, you might have to build the installer yourself. You can find the instructions in the README in the installer/new directory.
 
@@ -33,7 +33,7 @@ And for an api with user confirmation:
 
     mix phauxth.new --api --confirm
 
-### Add phauxth to the app's dependencies
+## Add phauxth to the app's dependencies
 
 Make sure you are using Elixir 1.4 or above.
 
@@ -49,9 +49,11 @@ defp deps do
 end
 ```
 
-### Create the database and run the migration
+## Create the database, run the migration and seed data
 
     mix ecto.setup
+
+### Create user(s)
 
 If you want to create a user, or users, at this stage, add the required data to the `priv/repo/seeds.exs`
 file before running `mix ecto.setup`. The example below shows you how it should be formatted.
@@ -68,7 +70,7 @@ for user <- users do
 end
 ```
 
-### Customize the Phoenix app
+## Customize the Phoenix app
 
 If you ran the `mix phauxth.new` command with the `--confirm` option,
 you will need to create a module, using an email / phone library of your choice,
