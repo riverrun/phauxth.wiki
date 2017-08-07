@@ -29,39 +29,44 @@ If you want to create authentication files for an api, use the `--api` option:
 
     mix phauxth.new --api
 
-### Add phauxth to deps
+And for an api with user confirmation:
+
+    mix phauxth.new --api --confirm
+
+### Add phauxth to the app's dependencies
 
 Make sure you are using Elixir 1.4 or above.
 
-1. Add phauxth to your `mix.exs` dependencies
+Add phauxth and one of the following password hashing libraries (argon2_elixir, bcrypt_elixir
+or pbkdf2_elixir) to your `mix.exs` dependencies and then run `mix deps.get`
 
-    ```elixir
-    defp deps do
-      [{:phauxth, "~> 0.12-rc"}]
-    end
-    ```
-
-2. Run `mix deps.get`
-
-### Change the user-identifier, if necessary
-
-The user-identifier, which is used to identify (and index) the user in the database, is `:email`. If you want to change it, to `:username` or something else, you will need to edit the following files (`:username` is used as an example):
-
-* web/models/user.ex
-    * change the `unique_constraint` value
-* priv/repo/migrations/*_create_user.exs
-    * change the `user_index` value
-* web/controllers/session_controller.ex
-    * change `plug Phauxth.Login when action in [:create]` to
-`plug Phauxth.Login, [identifier: :username] when action in [:create]`
-* test/controllers/session_controller.exs
-    * edit the `valid_attrs` and `invalid_attrs`
-* web/templates/session/new.html.eex
-    * change the `email` form-group to a `username` form-group
+```elixir
+defp deps do
+  [
+    {:phauxth, "~> 0.15"},
+    {:bcrypt_elixir, "~> 0.12"},
+  ]
+end
+```
 
 ### Create the database and run the migration
 
     mix ecto.setup
+
+If you want to create a user, or users, at this stage, add the required data to the `priv/repo/seeds.exs`
+file before running `mix ecto.setup`. The example below shows you how it should be formatted.
+
+```elixir
+users = [
+  %{email: "ted@mail.com", password: "password"},
+  %{email: "franny@mail.com", password: "password"},
+  %{email: "eddybaby@mail.com", password: "password"}
+]
+
+for user <- users do
+  {:ok, user} = MyApp.Accounts.create_user(user)
+end
+```
 
 ### Customize the Phoenix app
 
@@ -70,6 +75,11 @@ you will need to create a module, using an email / phone library of your choice,
 which sends the emails / messages to the user. See the
 [user confirmation](https://github.com/riverrun/phauxth/wiki/User-confirmation) page for more details.
 
-To see which routes are available, you can run `mix phx.routes`,
-and to start the server, run `mix phx.server`. For tests, run
-`mix test`.
+### Useful Phoenix commands
+
+* mix phx.routes - see what routes are defined
+* mix phx.server - run the server
+* mix test - run the tests
+* mix ecto.setup - create the database, run migrations and seed data
+* mix ecto.reset - drop the database and then run ecto.setup
+
