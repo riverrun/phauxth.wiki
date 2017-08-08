@@ -56,17 +56,16 @@ end
 ### Create user(s)
 
 If you want to create a user, or users, at this stage, add the required data to the `priv/repo/seeds.exs`
-file before running `mix ecto.setup`. The example below shows you how it should be formatted. If you are using email / phone confirmation, you need to add `confirmed_at: DateTime.utc_now()` to each user map.
+file before running `mix ecto.setup`. The example below shows you how it should be formatted.
 
 ```elixir
 users = [
-  %{email: "ted@mail.com", password: "password"},
-  %{email: "franny@mail.com", password: "password"},
-  %{email: "eddybaby@mail.com", password: "password"}
+  %{email: "ted@mail.com", password: "password"}
 ]
 
 for user <- users do
-  {:ok, _} = MyApp.Accounts.create_user(user)
+  {:ok, user} = MyApp.Accounts.create_user(user)
+  MyApp.Accounts.confirm_user(user) # this command is needed if you are using user confirmation
 end
 ```
 
