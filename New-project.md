@@ -66,7 +66,7 @@ users = [
 ]
 
 for user <- users do
-  {:ok, user} = MyApp.Accounts.create_user(user)
+  {:ok, _} = MyApp.Accounts.create_user(user)
 end
 ```
 
