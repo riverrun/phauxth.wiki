@@ -51,23 +51,10 @@ end
 
 ## Create the database, run the migration and seed data
 
-    mix ecto.setup
+Edit the `priv/repo/seeds.exs` file. This file contains an example of how to create user(s)
+at this stage.
 
-### Create user(s)
-
-If you want to create a user, or users, at this stage, add the required data to the `priv/repo/seeds.exs`
-file before running `mix ecto.setup`. The example below shows you how it should be formatted.
-
-```elixir
-users = [
-  %{email: "ted@mail.com", password: "password"}
-]
-
-for user <- users do
-  {:ok, user} = MyApp.Accounts.create_user(user)
-  MyApp.Accounts.confirm_user(user) # this command is needed if you are using user confirmation
-end
-```
+Run the `mix ecto.setup` command.
 
 ## Customize the Phoenix app
 
