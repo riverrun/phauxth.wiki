@@ -1,6 +1,4 @@
-A collection of functions to be used to authenticate Phoenix web apps.
-
-Phauxth is designed to be secure, extensible and well-documented.
+Phauxth is an extensible authentication framework for Phoenix and other Plug-based web apps.
 
 Phauxth offers two types of functions: Plugs, which are called with
 `plug`, and `verify/3` functions, which are called inside the function
@@ -43,29 +41,31 @@ Each `verify/3` function takes a map (usually Phoenix params), a context module
 
 ### Login
 
-In the example below, Phauxth.Login.verify is called within the `create`
-function in the session controller.
+Phauxth.Login.verify is used to verify the password by comparing it with a stored
+password hash. It then returns {:ok, user} or {:error, message}. If the login is
+successful, you then need to add the user to the session, as in the example below,
+or send the user a token.
 
     def create(conn, %{"session" => params}) do
       case Phauxth.Login.verify(params, MyApp.Accounts) do
-        {:ok, user} -> handle_successful_login
-        {:error, message} -> handle_error
+        {:ok, user} ->
+          put_session(conn, :user_id, user.id)
+          |> configure_session(renew: true)
+          |> success("You have been logged in", user_path(conn, :index))
+        {:error, message} ->
+          error(conn, message, session_path(conn, :new))
       end
     end
-
-**Note** that this function does not add the user to the session, or send a token to the user.
-You need to do that yourself in the `handle_successful_login` function.
 
 ### User confirmation
 
 Phauxth.Confirm.verify is used for user confirmation, using email, phone or any other method.
 
 In the following example, the verify function is called within the
-new function in the confirm controller (the 20 in the third argument
-is the max age, in minutes).
+new function in the confirm controller.
 
     def new(conn, params) do
-        case Phauxth.Confirm.verify(params, Accounts, {conn, 20}) do
+        case Phauxth.Confirm.verify(params, Accounts) do
           {:ok, user} ->
             Accounts.confirm_user(user)
             Message.confirm_success(user.email)
@@ -81,16 +81,16 @@ is the max age, in minutes).
       end
 
 **Note** that this function does not confirm the user in the database.
-You need to do that yourself in the `confirm_user` function.
+You need to do that yourself in the `Accounts.confirm_user` function.
 
-Phauxth.Confirm.PassReset.verify is used for password resetting.
+For password resetting, use Phauxth.Confirm with the `mode: :pass_reset` option.
 
 In the following example, the verify function is called within the
 update function in the password reset controller (in this example,
-the max age of the key is set to 15 minutes).
+the max age of the key is set to 600 seconds, that is, 10 minutes).
 
     def update(conn, %{"password_reset" => params}) do
-        case Phauxth.Confirm.PassReset.verify(params, MyApp.Accounts, {conn, 15}) do
+        case Phauxth.Confirm.verify(params, MyApp.Accounts, max_age: 600, mode: :pass_reset) do
           {:ok, user} ->
             Accounts.update_user(user, params)
             Message.reset_success(user.email)
@@ -105,7 +105,7 @@ the max age of the key is set to 15 minutes).
       end
 
 **Note** that this function does not actually reset the password in the database.
-You need to do that yourself in the `update_user` function.
+You need to do that yourself in the `Accounts.update_user` function.
 
 ## Phauxth with a new Phoenix project
 
