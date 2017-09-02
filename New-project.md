@@ -43,11 +43,22 @@ or pbkdf2_elixir) to your `mix.exs` dependencies and then run `mix deps.get`
 ```elixir
 defp deps do
   [
-    {:phauxth, "~> 0.15"},
-    {:bcrypt_elixir, "~> 0.12"},
+    {:phauxth, "~> 1.0"},
+    {:argon2_elixir, "~> 1.2"},
   ]
 end
 ```
+
+If you are using argon2_elixir or pbkdf2_elixir to hash passwords, you also need to
+edit the user.ex file, in the accounts directory, and the session_controller.ex file.
+
+In the user.ex file, change the Comeonin.Bcrypt.add_hash function to Comeonin.Argon2.add_hash
+or Comeonin.Pbkdf2.add_hash.
+
+In the session_controller.ex file, add the crypto option to the Login.verify call, as
+in the following example:
+
+    Phauxth.Login.verify(params, MyApp.Accounts, crypto: Comeonin.Argon2)
 
 ## Create the database, run the migration and seed data
 
@@ -62,6 +73,11 @@ If you ran the `mix phauxth.new` command with the `--confirm` option,
 you will need to create a module, using an email / phone library of your choice,
 which sends the emails / messages to the user. See the
 [user confirmation](https://github.com/riverrun/phauxth/wiki/User-confirmation) page for more details.
+
+For authorization, there are several functions defined in the authorize.ex file,
+in the controllers directory, and you can see how some of them are used in the
+user_controller.ex file. For more information, see
+[Authorization](https://github.com/riverrun/phauxth/wiki/Authorization).
 
 ### Useful Phoenix commands
 
