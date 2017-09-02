@@ -6,7 +6,7 @@ bodies.
 
 ## Plugs
 
-Plugs take a conn (connection) struct, a context module (MyApp.Accounts by default) and opts as arguments and return a conn struct.
+Plugs take a conn (connection) struct, and opts as arguments and return a conn struct.
 
 ### Authenticate
 
@@ -22,6 +22,26 @@ the `router.ex` file, as in the following example.
     pipeline :browser do
       plug Phauxth.Authenticate
     end
+
+In the above example, Phauxth.Authenticate queries the Plug session for the user_id.
+If there is a current user, it will then call the database to get the user details.
+This behavior can be customized by creating a new module with `use Phauxth.Authenticate.Base`,
+and overriding the `check_session` function.
+
+In the case of an api, you would probably want to use tokens. For this,
+you need to add `method: :token` to the command.
+
+    pipeline :api do
+      plug Phauxth.Authenticate, method: :token
+    end
+
+In this example, Phauxth.Authenticate checks the token for the user_id.
+If there is a current user, it will then call the database to get the user details.
+This behavior can be customized by creating a new module with `use Phauxth.Authenticate.Base`,
+and overriding the `check_token` function.
+
+For more information about creating a customized Authenticate module, see the documentation for
+Phauxth.Authenticate.Base.
 
 ### Remember
 
@@ -56,6 +76,9 @@ or send the user a token.
           error(conn, message, session_path(conn, :new))
       end
     end
+
+For more information about creating a customized Login module, see the documentation for
+Phauxth.Login.Base.
 
 ### User confirmation
 
@@ -107,10 +130,9 @@ the max age of the key is set to 600 seconds, that is, 10 minutes).
 **Note** that this function does not actually reset the password in the database.
 You need to do that yourself in the `Accounts.update_user` function.
 
+For more information about creating a customized Confirm module, see the documentation for
+Phauxth.Confirm.Base.
+
 ## Phauxth with a new Phoenix project
 
 Go to the [New project](https://github.com/riverrun/phauxth/wiki/New-project) page.
-
-## Customizing Phauxth
-
-See the documentation for Phauxth.Authenticate.Base, Phauxth.Login.Base and Phauxth.Confirm.Base for more information on extending these modules.
