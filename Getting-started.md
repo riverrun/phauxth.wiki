@@ -87,8 +87,8 @@ Run the `mix ecto.setup` command.
 
 If you ran the `mix phauxth.new` command with the `--confirm` option, user confirmation
 is handled by bamboo (using the Mandrill adapter), but you are free to use any email / phone
-library you like. See the documentation for the newly created Accounts.Message module for information
-about using a different adapter, or a different library.
+library you like. See [this page](https://github.com/riverrun/phauxth/wiki/User-confirmation)
+for information about using a different adapter, or a different library.
 
 For authorization, there are several helper functions defined in the authorize.ex file,
 in the controllers directory, and you can see how some of them are used in the
