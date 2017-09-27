@@ -62,7 +62,7 @@ in the following example:
 
     Phauxth.Login.verify(params, MyApp.Accounts, crypto: Comeonin.Argon2)
 
-## Configure the Accounts module to use Phauxth
+## Configure your app to use Phauxth
 
 Phauxth uses the user context module (normally MyApp.Accounts) to communicate
 with the underlying database. This module needs to have the `get(id)` and
