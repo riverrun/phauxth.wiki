@@ -85,12 +85,12 @@ Run the `mix ecto.setup` command.
 
 ## Customize the Phoenix app
 
-If you ran the `mix phauxth.new` command with the `--confirm` option,
-you will need to create a module, using an email / phone library of your choice,
-which sends the emails / messages to the user. See the
-[user confirmation](https://github.com/riverrun/phauxth/wiki/User-confirmation) page for more details.
+If you ran the `mix phauxth.new` command with the `--confirm` option, user confirmation
+is handled by bamboo (using the Mandrill adapter), but you are free to use any email / phone
+library you like. See the documentation for the newly created Accounts.Message module for information
+about using a different adapter, or a different library.
 
-For authorization, there are several functions defined in the authorize.ex file,
+For authorization, there are several helper functions defined in the authorize.ex file,
 in the controllers directory, and you can see how some of them are used in the
 user_controller.ex file. For more information, see
 [Authorization](https://github.com/riverrun/phauxth/wiki/Authorization).
