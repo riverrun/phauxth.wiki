@@ -38,13 +38,15 @@ And for an api with user confirmation:
 Make sure you are using Elixir 1.4 or above.
 
 Add phauxth and one of the following password hashing libraries (argon2_elixir, bcrypt_elixir
-or pbkdf2_elixir) to your `mix.exs` dependencies and then run `mix deps.get`
+or pbkdf2_elixir) to your `mix.exs` dependencies (also add bamboo if you are using it for
+email confirmation) and then run `mix deps.get`.
 
 ```elixir
 defp deps do
   [
     {:phauxth, "~> 1.0"},
     {:argon2_elixir, "~> 1.2"},
+    {:bamboo, "~> 0.8"},
   ]
 end
 ```
@@ -59,6 +61,20 @@ In the session_controller.ex file, add the crypto option to the Login.verify cal
 in the following example:
 
     Phauxth.Login.verify(params, MyApp.Accounts, crypto: Comeonin.Argon2)
+
+## Configure the Accounts module to use Phauxth
+
+Phauxth uses the user context module (normally MyApp.Accounts) to communicate
+with the underlying database. This module needs to have the `get(id)` and
+`get_by(attrs)` functions defined (see the examples below).
+
+```elixir
+def get(id), do: Repo.get(User, id)
+
+def get_by(%{"email" => email}) do
+  Repo.get_by(User, email: email)
+end
+```
 
 ## Create the database, run the migration and seed data
 
