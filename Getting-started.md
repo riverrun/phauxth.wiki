@@ -33,6 +33,11 @@ And for an api with user confirmation:
 
     mix phauxth.new --api --confirm
 
+There is also a `backups` option, which creates a backup file if any file already exists.
+This is true by default, and so if you do **not** want these files created, run:
+
+    mix phauxth.new --no-backups
+
 ## Add phauxth to the app's dependencies
 
 Make sure you are using Elixir 1.4 or above.
