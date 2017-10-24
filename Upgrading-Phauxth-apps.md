@@ -63,8 +63,11 @@ Accounts.delete_session(user, session_id)
 delete_session(conn, :phauxth_session_id)
 ```
 
-In this file in the installer, we have also added a `guest_check` plug, which is defined in the
-Authorize module.
+In the `user_controller.ex` and `password_reset_controller.ex` files, replace
+`delete_session(conn, :user_id)` with `delete_session(conn, :phauxth_session_id)`.
+
+In the `session_controller.ex` file in the installer, we have also added a `guest_check`
+plug, which is defined in the Authorize module.
 
 See the [example app](https://github.com/riverrun/phauxth-example), which has been updated to version 1.2.
 
