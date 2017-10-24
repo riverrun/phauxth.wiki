@@ -24,4 +24,4 @@ This can be used to prevent users accessing sensitive resources while using a pe
 ## Removing old sessions from the users table
 
 The Accounts module contains a `remove_old_sessions/1` function, which needs to be run regularly to
-remove all the expired sessions from the database.
+remove all the expired sessions from the database. This is needed because although the session is deleted when a user logs out, many users will just let the session expire without logging out.
