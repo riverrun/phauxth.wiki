@@ -1,3 +1,27 @@
-With version 1.2, sessions are managed differently.
+This page provides an overview of how session management is handled in version 1.2.
 
-More information to come soon :)
+When a new session is created, a `phauxth_session_id` is added to the Plug session.
+At the same time, the session id is added to a map called `sessions` in the users table
+in the database. Each session is a key in the map, and the value is the timestamp of when
+the session was created.
+
+## Phauxth.Authenticate
+
+The default length of each session is 4 hours. You can change this by calling Phauxth.Authenticate
+with the `max_age` option (the example below sets it to 1 hour):
+
+```elixir
+plug Phauxth.Authenticate, max_age: 3600
+```
+
+## Fresh / stale session
+
+The Phauxth.Authenticate module has a `fresh_session?/1` function, which shows whether the session
+was created from logging in (fresh), or if the session was added as part of the 'remember me' process (stale).
+
+This can be used to prevent users accessing sensitive resources while using a persistent cookie.
+
+## Removing old sessions from the users table
+
+The Accounts module contains a `remove_old_sessions/1` function, which needs to be run regularly to
+remove all the expired sessions from the database.
