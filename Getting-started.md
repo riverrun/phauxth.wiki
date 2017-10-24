@@ -17,7 +17,7 @@ N.B. if you are not using Erlang 20, you might have to build the installer yours
 
 Download and install the [phauxth_new installer](https://github.com/riverrun/phauxth/raw/master/installer/archives/phauxth_new.ez).
 
-    mix archive.install https://github.com/riverrun/phauxth/raw/master/installer/archives/phauxth_new.ez
+    mix archive.install https://github.com/riverrun/phauxth_installer/blob/master/archives/phauxth_new.ez
 
 For a basic setup, run the following command:
 
