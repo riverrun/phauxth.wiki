@@ -1,4 +1,4 @@
-This page looks at using the Phauxth installer to add authentication to your app.
+This page looks at using the [Phauxth installer](https://github.com/riverrun/phauxth_installer) to add authentication to your app.
 
 ## Create new phoenix project
 
