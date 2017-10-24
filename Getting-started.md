@@ -1,3 +1,5 @@
+This page looks at using the Phauxth installer to add authentication to your app.
+
 ## Create new phoenix project
 
 Run the following commands (replace alibaba with the name of your project):
@@ -24,6 +26,10 @@ For a basic setup, run the following command:
 If you want to add email / phone confirmation and password resetting, add the `--confirm` option:
 
     mix phauxth.new --confirm
+
+If you want to add 'remember me' support, add the `--remember` option:
+
+    mix phauxth.new --remember
 
 If you want to create authentication files for an api, use the `--api` option:
 
