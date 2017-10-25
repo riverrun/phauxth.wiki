@@ -22,6 +22,13 @@ In the `create_users` migration file, add:
 add :sessions, {:map, :integer}, default: "{}"
 ```
 
+After making the above changes, run:
+
+```elixir
+mix ecto.reset
+MIX_ENV=test mix ecto.drop
+```
+
 In the `accounts/accounts.ex` file, add the following functions:
 
 ```elixir
