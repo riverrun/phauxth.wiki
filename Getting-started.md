@@ -1,4 +1,8 @@
-This page looks at using the [Phauxth installer](https://github.com/riverrun/phauxth_installer) to add authentication to your app.
+This page looks at using the [Phauxth installer](https://github.com/riverrun/phauxth_installer) to add authentication / authorization to your app.
+
+The installer provides a basic starting point for your app and examples of how you can use Phauxth.
+It also provides examples of how you can authorize users based on the information that Phauxth.Authenticate
+adds to the `conn` (connection) struct.
 
 ## Create new phoenix project
 
