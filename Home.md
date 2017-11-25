@@ -3,6 +3,9 @@ Phauxth is an extensible authentication framework for Phoenix and other Plug-bas
 To get started with Phauxth and Phoenix:
 
 * [Getting started with Phauxth and Phoenix](https://github.com/riverrun/phauxth/wiki/Getting-started)
+
+For information about authorization / access control:
+
 * [Authorization with Phauxth and Phoenix](https://github.com/riverrun/phauxth/wiki/Authorization)
 
 For an overview of Phauxth:
