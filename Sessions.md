@@ -7,12 +7,12 @@ the session was created.
 
 ## Advantages
 
-It is easier to track and invalidate individual sessions. One example can be seen in the
+* It is easier to track and gather information about individual sessions.
+* It is easier to invalidate individual sessions. One example can be seen in the
 [example app](https://github.com/riverrun/phauxth-example/blob/master/lib/forks_the_egg_sample/accounts/accounts.ex), in the `update_password`
 function, where all of the existing sessions are deleted / invalidated. This means that after
 updating a password, the user has to login with the new password.
-
-It is a lot more difficult for an attacker to create a cookie with a valid session id.
+* It is a lot more difficult for an attacker to create a cookie with a valid session id.
 
 ## Phauxth.Authenticate
 
