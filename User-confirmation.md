@@ -2,9 +2,9 @@ This page gives an overview of how to use Phauxth.Confirm to provide user confir
 using an email address or phone number.
 
 If you have setup your app using `mix phauxth.new --confirm`, the basic user confirmation
-functionality has been set up using bamboo (with the Mandrill adapter).
+functionality has been set up using bamboo, with the local adapter, which is ideal for development.
 
-If you want to use a different email adapter, or another email / phone library, read the instructions below.
+To use a different email adapter, or another email / phone library, read the instructions below.
 
 ## Bamboo with a different adapter
 
